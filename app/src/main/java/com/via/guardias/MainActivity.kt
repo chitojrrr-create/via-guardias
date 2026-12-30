@@ -120,19 +120,15 @@ class MainActivity : AppCompatActivity() {
             tvConflictAlert.setTextColor(Color.parseColor("#E76F51"))
         }
 
-        // Breakdown by site
-        val sb = StringBuilder("Resumen por sede:
-")
+        val sb = StringBuilder("Resumen por sede:\n")
         for (site in sites.values) {
             val sList = shifts.filter { it.siteId == site.id && it.code != "L" }
             val hrs = sList.sumOf { it.hours }
             val pay = sList.sumOf { if (site.rateType == "HORA") it.hours * site.rateAmount else site.rateAmount }
-            sb.append("• ${site.name}: ${sList.size} turnos (${hrs.toInt()} h) — S/ %.2f
-".format(pay))
+            sb.append("• ${site.name}: ${sList.size} turnos (${hrs.toInt()} h) — S/ %.2f\n".format(pay))
         }
         tvSitesBreakdown.text = sb.toString().trim()
 
-        // Calendar grid
         calendarGrid.removeAllViews()
         val daysHeader = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         listOf("L", "M", "X", "J", "V", "S", "D").forEach { d ->
@@ -148,7 +144,7 @@ class MainActivity : AppCompatActivity() {
 
         val temp = currentCal.clone() as Calendar
         temp.set(Calendar.DAY_OF_MONTH, 1)
-        val firstDow = ((temp.get(Calendar.DAY_OF_WEEK) + 5) % 7) // Monday = 0
+        val firstDow = ((temp.get(Calendar.DAY_OF_WEEK) + 5) % 7)
         val maxDays = temp.getActualMaximum(Calendar.DAY_OF_MONTH)
 
         var row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -161,13 +157,11 @@ class MainActivity : AppCompatActivity() {
         for (day in 1..maxDays) {
             val dateKey = String.format("%s-%02d", prefix, day)
             val dayShifts = byDay[dateKey].orEmpty()
-            val label = dayShifts.joinToString("
-") { it.code }.ifEmpty { "·" }
+            val label = dayShifts.joinToString("\n") { it.code }.ifEmpty { "·" }
             val hasConflict = day.toString().padStart(2, '0') in conflicts
 
             val cell = TextView(this).apply {
-                text = "$day
-$label"
+                text = "$day\n$label"
                 gravity = Gravity.CENTER
                 textSize = 11f
                 setTextColor(if (hasConflict) Color.parseColor("#E76F51") else if (dayShifts.any { it.code == "L" }) Color.parseColor("#B8F26C") else Color.WHITE)
@@ -279,9 +273,11 @@ $label"
 
     private fun showSwapsDialog() {
         val swaps = db.getSwaps()
-        val msg = if (swaps.isEmpty()) "No tienes cambios registrados."
-        else swaps.joinToString("
-") { "• ${it.dateKey} — ${it.colleague}: ${it.note}" }
+        val msg = if (swaps.isEmpty()) {
+            "No tienes cambios registrados."
+        } else {
+            swaps.joinToString("\n") { "• ${it.dateKey} — ${it.colleague}: ${it.note}" }
+        }
 
         AlertDialog.Builder(this)
             .setTitle("Cambios de Guardia")
@@ -314,7 +310,7 @@ $label"
             recognizer.process(image)
                 .addOnSuccessListener { visionText ->
                     val raw = visionText.text
-                    val foundCodes = Regex("\b(G24|G12|M|T|N|R|L)\b").findAll(raw.uppercase()).map { it.value }.toList()
+                    val foundCodes = Regex("\\b(G24|G12|M|T|N|R|L)\\b").findAll(raw.uppercase()).map { it.value }.toList()
                     if (foundCodes.isEmpty()) {
                         Toast.makeText(this, "No se detectaron códigos (M, T, N, G12, G24, L).", Toast.LENGTH_LONG).show()
                         return@addOnSuccessListener
@@ -322,8 +318,7 @@ $label"
                     val sites = db.getSites()
                     AlertDialog.Builder(this)
                         .setTitle("Turnos detectados (${foundCodes.size})")
-                    .setMessage("Se importarán al inicio del mes en ${sites[0].name}:\n${foundCodes.take(15).joinToString(", ")}")   
-${foundCodes.take(15).joinToString(", ")}")
+                        .setMessage("Se importarán al inicio del mes en ${sites[0].name}:\n${foundCodes.take(15).joinToString(", ")}")
                         .setPositiveButton("Importar") { _, _ ->
                             val prefix = yearMonthPrefix()
                             val maxDays = currentCal.getActualMaximum(Calendar.DAY_OF_MONTH)
