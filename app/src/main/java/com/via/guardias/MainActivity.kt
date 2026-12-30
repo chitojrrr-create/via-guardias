@@ -322,7 +322,7 @@ $label"
                     val sites = db.getSites()
                     AlertDialog.Builder(this)
                         .setTitle("Turnos detectados (${foundCodes.size})")
-                        .setMessage("Se importarán al inicio del mes en ${sites[0].name}:
+                    .setMessage("Se importarán al inicio del mes en ${sites[0].name}:\n${foundCodes.take(15).joinToString(", ")}")   
 ${foundCodes.take(15).joinToString(", ")}")
                         .setPositiveButton("Importar") { _, _ ->
                             val prefix = yearMonthPrefix()
