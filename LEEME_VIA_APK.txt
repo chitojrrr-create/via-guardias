@@ -1,0 +1,9 @@
+=========================================================
+  VÍA (Tu ritmo, en orden.) - COMO GENERAR EL .APK GRATIS
+=========================================================
+
+1. Crea un repositorio en GitHub (ej: via-guardias).
+2. Descomprime este ZIP y sube TODO el contenido suelto (incluyendo .github).
+3. Entra a la pestaña "Actions" en GitHub.
+4. Espera ~2 minutos a que termine "Compilar APK Via Guardias".
+5. Entra a la ejecución verde y descarga "ViaGuardias-APK" (app-debug.apk).

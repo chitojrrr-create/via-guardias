@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/via_night"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/via_forest"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="∞ Vía"
+                android:textColor="@color/via_lime"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Tu ritmo, en orden. · Multi-sede"
+                android:textColor="@color/via_text_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Month Navigation -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnPrevMonth"
+                android:layout_width="48dp"
+                android:layout_height="44dp"
+                android:backgroundTint="@color/via_forest_surface"
+                android:text="‹"
+                android:textColor="@color/via_lime"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tvMonthTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Diciembre 2026"
+                android:textColor="@color/via_white"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnNextMonth"
+                android:layout_width="48dp"
+                android:layout_height="44dp"
+                android:backgroundTint="@color/via_forest_surface"
+                android:text="›"
+                android:textColor="@color/via_lime"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Summary Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="@color/via_forest"
+            app:cardCornerRadius="14dp"
+            app:strokeColor="@color/via_emerald"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvSummaryTop"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="0 horas · 0 guardias · S/ 0.00"
+                    android:textColor="@color/via_lime"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvConflictAlert"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Sin cruces de horario este mes."
+                    android:textColor="@color/via_text_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Quick Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnScanRole"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="@color/via_emerald"
+                android:text="Escanear Rol"
+                android:textColor="@color/via_white"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnExportImage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="2dp"
+                android:backgroundTint="@color/via_forest_surface"
+                android:text="Imagen"
+                android:textColor="@color/via_lime"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnExportPdf"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:backgroundTint="@color/via_forest_surface"
+                android:text="PDF"
+                android:textColor="@color/via_lime"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Calendar Container -->
+        <LinearLayout
+            android:id="@+id/calendarGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/via_forest"
+            android:orientation="vertical"
+            android:padding="8dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Workplaces & Swaps -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnManageSites"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="@color/via_forest_surface"
+                android:text="Sedes y Tarifas"
+                android:textColor="@color/via_white"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnRotation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:backgroundTint="@color/via_forest_surface"
+                android:text="Rotación Rápida"
+                android:textColor="@color/via_white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSwaps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/via_forest_surface"
+            android:text="Control de Cambios de Guardia"
+            android:textColor="@color/via_amber"
+            android:textSize="13sp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:id="@+id/tvSitesBreakdown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/via_forest"
+            android:padding="14dp"
+            android:text="Toca cualquier día del calendario para agregar uno o dos turnos de tus sedes."
+            android:textColor="@color/via_text_muted"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+</ScrollView>

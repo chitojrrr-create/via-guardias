@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.ViaGuardias" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/via_emerald</item>
+        <item name="colorSecondary">@color/via_lime</item>
+        <item name="android:windowBackground">@color/via_night</item>
+        <item name="android:statusBarColor">@color/via_night</item>
+        <item name="android:navigationBarColor">@color/via_forest</item>
+    </style>
+</resources>
