@@ -17,8 +17,8 @@ class ShiftAlarmReceiver : BroadcastReceiver() {
             nm.createNotificationChannel(NotificationChannel(channelId, "Alarmas de Turno", NotificationManager.IMPORTANCE_HIGH))
         }
         val notif = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle("∞ Vía")
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle("Vía")
             .setContentText(title)
             .setAutoCancel(true)
             .build()
