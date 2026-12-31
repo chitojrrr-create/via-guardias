@@ -1,0 +1,23 @@
+=========================================================
+  VÍA v2.4 - VERSIÓN COMPLETA E INTERACTIVA PARA GITHUB
+=========================================================
+
+Todo lo incluido en esta v2.4:
+1. Ritmo:
+   - Tu Ritmo de Hoy (Racha libre 18 h, Energía 77%, 120 h / 13 Turnos / 5 Guardias).
+   - Ambas alertas (turnos cruzados el día 14 + poco descanso días 11 y 22).
+   - Balance del mes (Trabajo vs. Vida).
+   - Calendario interactivo con flechas < > para cambiar de mes.
+   - Chips con scroll horizontal (Posta Sur y Borrar no se cortan).
+2. En Guardia:
+   - Temporizadores de bolsillo reales (Iniciar / Pausar / Reiniciar + agregar "+ Min").
+   - Pase de guardia interactivo (Agregar, checkboxes tachables, borrar X y Copiar para WhatsApp).
+3. Sedes:
+   - Tarjetas individuales con barra de color (verde, naranja, lima).
+   - Singular/plural corregido ("1 turno") y botón "+ Nueva sede".
+4. Más (Herramientas Vía):
+   - Switch de Alarmas inteligentes por turno.
+   - Botón "Aplicar rotación (M → T → G12 → L)" que llena el calendario.
+   - Tarjeta "¿Cuándo libramos juntos?" que copia solo días libres.
+   - Cambios de Guardia con botones "+ Registrar", "Resuelto" y "Reabrir".
+5. Ícono adaptativo oficial en mipmap-anydpi-v26/ con fondo #08130D.

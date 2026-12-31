@@ -1,80 +1,241 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/via_bg"
     android:orientation="vertical">
 
-    <!-- Header limpio en blanco con tu logo oficial exacto -->
+    <!-- Header -->
     <LinearLayout
-        android:id="@+id/headerBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/via_white"
+        android:background="@color/via_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="18dp"
+        android:paddingHorizontal="16dp"
         android:paddingVertical="12dp">
 
         <ImageView
-            android:id="@+id/ivHeaderLogo"
             android:layout_width="112dp"
-            android:layout_height="36dp"
+            android:layout_height="34dp"
             android:contentDescription="@string/app_name"
             android:scaleType="fitStart"
             android:src="@drawable/via_logo_horizontal" />
 
         <View
             android:layout_width="0dp"
-            android:layout_height="1dp"
+            android:layout_height="0dp"
             android:layout_weight="1" />
 
         <TextView
-            android:id="@+id/tvTagline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Tu ritmo, en orden."
-            android:textColor="@color/via_muted"
-            android:textSize="11sp" />
+            android:text="v2.4"
+            android:textColor="@color/via_primary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/via_border" />
-
-    <!-- Contenido con 4 pestañas -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:fillViewport="true">
 
-        <FrameLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="14dp">
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <!-- TAB 1: RITMO (Portada + Alertas de descanso + Calendario + Pincel 1 toque) -->
+            <!-- ================= SECCIÓN RITMO ================= -->
             <LinearLayout
-                android:id="@+id/tabRitmo"
+                android:id="@+id/sectionRitmo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="visible">
+                android:orientation="vertical">
 
-                <!-- Tu Ritmo de Hoy -->
+                <!-- Tarjeta Tu Ritmo de Hoy -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardBackgroundColor="@color/via_surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="● Tu Ritmo de Hoy"
+                                android:textColor="@color/via_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="RACHA LIBRE  18 h"
+                                android:textColor="@color/via_primary"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Próxima guardia en 4 h 20 min"
+                            android:textColor="@color/via_text"
+                            android:textSize="19sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Hospital Central · Turno mañana (07:00)"
+                            android:textColor="@color/via_text_muted"
+                            android:textSize="13sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Energía de descanso"
+                                android:textColor="@color/via_text_muted"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="77%"
+                                android:textColor="@color/via_primary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <ProgressBar
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="4dp"
+                            android:max="100"
+                            android:progress="77"
+                            android:progressTint="@color/via_primary" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="120 h
+Horas"
+                                android:textColor="@color/via_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="13
+Turnos"
+                                android:textColor="@color/via_text"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="5
+Guardias"
+                                android:textColor="#F97316"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Alerta 1 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="#FFF7ED"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#FDBA74"
+                    app:strokeWidth="1dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp"
+                        android:text="⚠ Tienes dos turnos cruzados el día 14. ¿Cuál ajustamos?"
+                        android:textColor="#C2410C"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Alerta 2 -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardBackgroundColor="#FFFBEB"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#FCD34D"
+                    app:strokeWidth="1dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp"
+                        android:text="🌙 Poco descanso después de los días 11, 22. Revisa si necesitas relevo o un día libre."
+                        android:textColor="#B45309"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Balance del mes -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    app:cardBackgroundColor="@color/via_white"
+                    app:cardBackgroundColor="@color/via_surface"
                     app:cardCornerRadius="16dp"
-                    app:cardElevation="1dp"
-                    app:strokeColor="@color/via_border"
-                    app:strokeWidth="1dp">
+                    app:cardElevation="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -83,70 +244,68 @@
                         android:padding="14dp">
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="TU RITMO DE HOY"
-                            android:textColor="@color/via_emerald"
-                            android:textSize="11sp"
+                            android:text="Balance del mes (Trabajo vs. Vida)"
+                            android:textColor="@color/via_text"
+                            android:textSize="14sp"
                             android:textStyle="bold" />
 
                         <TextView
-                            android:id="@+id/tvTodayStatus"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Organiza tus turnos y protege tu descanso."
-                            android:textColor="@color/via_ink"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <ProgressBar
-                            android:id="@+id/progressBalance"
-                            style="?android:attr/progressBarStyleHorizontal"
-                            android:layout_width="match_parent"
-                            android:layout_height="8dp"
-                            android:layout_marginTop="10dp"
-                            android:max="100"
-                            android:progress="60"
-                            android:progressTint="@color/via_emerald" />
-
-                        <TextView
-                            android:id="@+id/tvSummaryStats"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:text="0 h trabajadas · 0 turnos · 0 guardias · 0 libres"
-                            android:textColor="@color/via_muted"
-                            android:textSize="12sp" />
-
-                        <TextView
-                            android:id="@+id/tvRestAlert"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
-                            android:text="Sin alertas de poco descanso ni cruces."
-                            android:textColor="@color/via_emerald"
+                            android:text="Días con turno: 11 días"
+                            android:textColor="@color/via_text_muted"
+                            android:textSize="12sp" />
+
+                        <ProgressBar
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="3dp"
+                            android:max="31"
+                            android:progress="11"
+                            android:progressTint="@color/via_primary" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="Días libres reales: 20 días"
+                            android:textColor="@color/via_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
+
+                        <ProgressBar
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="3dp"
+                            android:max="31"
+                            android:progress="20"
+                            android:progressTint="@color/via_accent" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Navegación del mes -->
+                <!-- Encabezado Calendario -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:layout_marginBottom="8dp">
+                    android:orientation="horizontal">
 
-                    <Button
+                    <TextView
                         android:id="@+id/btnPrevMonth"
-                        android:layout_width="44dp"
-                        android:layout_height="40dp"
-                        android:backgroundTint="@color/via_surface_alt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="6dp"
                         android:text="‹"
-                        android:textColor="@color/via_ink"
-                        android:textSize="18sp" />
+                        android:textColor="@color/via_primary"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvMonthTitle"
@@ -155,106 +314,205 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:text="Diciembre 2026"
-                        android:textColor="@color/via_ink"
+                        android:textColor="@color/via_text"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
-                    <Button
+                    <TextView
                         android:id="@+id/btnNextMonth"
-                        android:layout_width="44dp"
-                        android:layout_height="40dp"
-                        android:backgroundTint="@color/via_surface_alt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="6dp"
                         android:text="›"
-                        android:textColor="@color/via_ink"
-                        android:textSize="18sp" />
+                        android:textColor="@color/via_primary"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Calendario limpio -->
+                <!-- Cuadrícula de calendario -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    app:cardBackgroundColor="@color/via_white"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/via_surface"
                     app:cardCornerRadius="16dp"
-                    app:cardElevation="1dp"
-                    app:strokeColor="@color/via_border"
-                    app:strokeWidth="1dp">
+                    app:cardElevation="1dp">
 
-                    <LinearLayout
-                        android:id="@+id/calendarGrid"
+                    <GridLayout
+                        android:id="@+id/gridCalendar"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
+                        android:columnCount="7"
                         android:padding="8dp" />
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Barra pincel 1 toque -->
-                <com.google.android.material.card.MaterialCardView
+                <!-- Selector de Sede con Scroll Horizontal -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="SEDE:"
+                    android:textColor="@color/via_text_muted"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/via_white"
-                    app:cardCornerRadius="14dp"
-                    app:cardElevation="1dp"
-                    app:strokeColor="@color/via_border"
-                    app:strokeWidth="1dp">
+                    android:layout_marginBottom="10dp"
+                    android:scrollbars="none">
 
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="10dp">
+                        android:orientation="horizontal"
+                        android:paddingEnd="12dp">
 
-                        <TextView
-                            android:id="@+id/tvActiveSite"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Sede activa: Hospital (toca para cambiar)"
-                            android:textColor="@color/via_emerald"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:paddingBottom="6dp" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSede1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="8dp"
+                            android:backgroundTint="@color/via_primary"
+                            android:text="Hospital Central"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
 
-                        <TextView
-                            android:id="@+id/tvBrushInfo"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Pincel activo: M · Toca un día para pintarlo"
-                            android:textColor="@color/via_muted"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSede2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="8dp"
+                            android:backgroundTint="#E2E8F0"
+                            android:text="Clínica Norte"
+                            android:textColor="@color/via_text"
+                            android:textSize="12sp" />
 
-                        <HorizontalScrollView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:scrollbars="none">
-
-                            <LinearLayout
-                                android:id="@+id/brushContainer"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal" />
-                        </HorizontalScrollView>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSede3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:backgroundTint="#E2E8F0"
+                            android:text="Posta Sur"
+                            android:textColor="@color/via_text"
+                            android:textSize="12sp" />
                     </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
+                </HorizontalScrollView>
+
+                <!-- Selector de Turnos con Scroll Horizontal -->
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingEnd="12dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnM"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="6dp"
+                            android:backgroundTint="@color/via_primary"
+                            android:text="M"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnT"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="6dp"
+                            android:backgroundTint="@color/via_primary"
+                            android:text="T"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnN"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="6dp"
+                            android:backgroundTint="#FB923C"
+                            android:text="N"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnG12"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="6dp"
+                            android:backgroundTint="@color/via_primary"
+                            android:text="G12"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnG24"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="6dp"
+                            android:backgroundTint="#FB923C"
+                            android:text="G24"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnL"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="6dp"
+                            android:backgroundTint="@color/via_accent"
+                            android:text="L"
+                            android:textColor="@color/via_text"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnBorrar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="38dp"
+                            android:backgroundTint="#EF4444"
+                            android:text="Borrar"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </HorizontalScrollView>
             </LinearLayout>
 
-            <!-- TAB 2: EN GUARDIA (Temporizadores rápidos + Pase de guardia) -->
+            <!-- ================= SECCIÓN EN GUARDIA ================= -->
             <LinearLayout
-                android:id="@+id/tabGuardia"
+                android:id="@+id/sectionGuardia"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Modo En Guardia"
+                    android:textColor="@color/via_text"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="12dp"
+                    android:text="Temporizadores rápidos y pase de guardia en un toque"
+                    android:textColor="@color/via_text_muted"
+                    android:textSize="13sp" />
+
+                <!-- Temporizadores -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    app:cardBackgroundColor="@color/via_white"
+                    app:cardBackgroundColor="@color/via_surface"
                     app:cardCornerRadius="16dp"
-                    app:strokeColor="@color/via_border"
-                    app:strokeWidth="1dp">
+                    app:cardElevation="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -263,72 +521,67 @@
                         android:padding="14dp">
 
                         <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Temporizador Rápido"
-                            android:textColor="@color/via_ink"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvTimerDisplay"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginVertical="10dp"
-                            android:gravity="center"
-                            android:text="00:00"
-                            android:textColor="@color/via_emerald"
-                            android:textSize="36sp"
+                            android:layout_marginBottom="8dp"
+                            android:text="Temporizadores de bolsillo"
+                            android:textColor="@color/via_text"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/containerTimers"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_vertical"
                             android:orientation="horizontal">
 
-                            <Button
-                                android:id="@+id/btnTimer15"
+                            <EditText
+                                android:id="@+id/etTimerName"
                                 android:layout_width="0dp"
-                                android:layout_height="wrap_content"
+                                android:layout_height="40dp"
                                 android:layout_weight="1"
-                                android:layout_marginEnd="4dp"
-                                android:backgroundTint="@color/via_surface_alt"
-                                android:text="15m Control"
-                                android:textColor="@color/via_ink"
-                                android:textSize="11sp" />
+                                android:background="@android:drawable/edit_text"
+                                android:hint="Ej: Nebulización cama 3"
+                                android:paddingHorizontal="10dp"
+                                android:textSize="13sp" />
 
-                            <Button
-                                android:id="@+id/btnTimer30"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:layout_marginHorizontal="2dp"
-                                android:backgroundTint="@color/via_surface_alt"
-                                android:text="30m Meds"
-                                android:textColor="@color/via_ink"
-                                android:textSize="11sp" />
+                            <EditText
+                                android:id="@+id/etTimerMin"
+                                android:layout_width="54dp"
+                                android:layout_height="40dp"
+                                android:layout_marginHorizontal="6dp"
+                                android:background="@android:drawable/edit_text"
+                                android:gravity="center"
+                                android:inputType="number"
+                                android:text="20"
+                                android:textSize="13sp" />
 
-                            <Button
-                                android:id="@+id/btnTimerStop"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:layout_marginStart="4dp"
-                                android:backgroundTint="@color/via_coral"
-                                android:text="Detener"
-                                android:textColor="@color/via_white"
-                                android:textSize="11sp" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnAddTimer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:backgroundTint="@color/via_primary"
+                                android:text="+ Min"
+                                android:textColor="#FFFFFF"
+                                android:textSize="12sp" />
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- Pase de guardia -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/via_white"
+                    app:cardBackgroundColor="@color/via_surface"
                     app:cardCornerRadius="16dp"
-                    app:strokeColor="@color/via_border"
-                    app:strokeWidth="1dp">
+                    app:cardElevation="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -336,55 +589,204 @@
                         android:orientation="vertical"
                         android:padding="14dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Pase de Guardia (Notas rápidas)"
-                            android:textColor="@color/via_ink"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <EditText
-                            android:id="@+id/etHandoff"
+                        <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="140dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Pase de guardia"
+                                android:textColor="@color/via_text"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnCopiarWhatsapp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="38dp"
+                                android:backgroundTint="@color/via_accent"
+                                android:text="Copiar WhatsApp"
+                                android:textColor="@color/via_text"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:background="@color/via_surface_alt"
-                            android:gravity="top|start"
-                            android:hint="Ej: Cama 4 falta control de glucosa a las 16:00&#10;Cama 7 cambiar vía periférica"
-                            android:inputType="textMultiLine"
-                            android:padding="12dp"
-                            android:textColor="@color/via_ink"
-                            android:textSize="13sp" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <Button
-                            android:id="@+id/btnShareHandoff"
+                            <EditText
+                                android:id="@+id/etPaseInput"
+                                android:layout_width="0dp"
+                                android:layout_height="40dp"
+                                android:layout_weight="1"
+                                android:background="@android:drawable/edit_text"
+                                android:hint="Ej: Cama 7 falta lab"
+                                android:paddingHorizontal="10dp"
+                                android:textSize="13sp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnAddPase"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginStart="6dp"
+                                android:backgroundTint="@color/via_primary"
+                                android:text="Agregar"
+                                android:textColor="#FFFFFF"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/containerPase"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:backgroundTint="@color/via_emerald"
-                            android:text="Compartir Pase por WhatsApp"
-                            android:textColor="@color/via_white" />
+                            android:layout_marginTop="8dp"
+                            android:orientation="vertical" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
-            <!-- TAB 3: SEDES Y CAMBIOS (SIN MONTOS DE DINERO) -->
+            <!-- ================= SECCIÓN SEDES ================= -->
             <LinearLayout
-                android:id="@+id/tabSedes"
+                android:id="@+id/sectionSedes"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <com.google.android.material.card.MaterialCardView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    app:cardBackgroundColor="@color/via_white"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sedes"
+                            android:textColor="@color/via_text"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Solo horas, turnos y guardias del mes"
+                            android:textColor="@color/via_text_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNuevaSede"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:backgroundTint="@color/via_primary"
+                        android:text="+ Nueva sede"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/containerSedes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- ================= SECCIÓN MÁS (HERRAMIENTAS VÍA) ================= -->
+            <LinearLayout
+                android:id="@+id/sectionMas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Herramientas Vía"
+                    android:textColor="@color/via_text"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="12dp"
+                    android:text="Bienestar, automatización y privacidad"
+                    android:textColor="@color/via_text_muted"
+                    android:textSize="13sp" />
+
+                <!-- Alarmas inteligentes con Switch -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardBackgroundColor="@color/via_surface"
                     app:cardCornerRadius="16dp"
-                    app:strokeColor="@color/via_border"
-                    app:strokeWidth="1dp">
+                    app:cardElevation="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Alarmas inteligentes por turno"
+                                android:textColor="@color/via_text"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Te despierta 1 h 30 min antes de tu guardia"
+                                android:textColor="@color/via_text_muted"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/switchAlarmas"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Rotación rápida -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardBackgroundColor="@color/via_surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -395,188 +797,173 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Mis Sedes (solo horas y turnos)"
-                            android:textColor="@color/via_ink"
-                            android:textSize="16sp"
+                            android:text="Rotación rápida"
+                            android:textColor="@color/via_text"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <TextView
-                            android:id="@+id/tvSitesList"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:textColor="@color/via_muted"
-                            android:textSize="13sp" />
+                            android:layout_marginTop="2dp"
+                            android:text="Llena el mes con el patrón M → T → G12 → L"
+                            android:textColor="@color/via_text_muted"
+                            android:textSize="12sp" />
 
-                        <Button
-                            android:id="@+id/btnAddSite"
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAplicarRotacion"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="42dp"
                             android:layout_marginTop="10dp"
-                            android:backgroundTint="@color/via_emerald"
-                            android:text="Agregar Sede"
-                            android:textColor="@color/via_white" />
+                            android:backgroundTint="@color/via_primary"
+                            android:text="Aplicar rotación (M → T → G12 → L)"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- ¿Cuándo libramos juntos? -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/via_white"
+                    android:layout_marginBottom="12dp"
+                    app:cardBackgroundColor="@color/via_surface"
                     app:cardCornerRadius="16dp"
-                    app:strokeColor="@color/via_border"
-                    app:strokeWidth="1dp">
+                    app:cardElevation="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="¿Cuándo libramos juntos?"
+                            android:textColor="@color/via_text"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Comparte solo tus días libres (sin revelar sedes ni horarios)"
+                            android:textColor="@color/via_text_muted"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCompartirLibres"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_marginTop="10dp"
+                            android:backgroundTint="@color/via_accent"
+                            android:text="Ver tarjeta de días libres"
+                            android:textColor="@color/via_text"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Cambios de Guardia -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Cambios de Guardia"
-                            android:textColor="@color/via_ink"
+                            android:textColor="@color/via_text"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
                         <TextView
-                            android:id="@+id/tvSwapsList"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:textColor="@color/via_muted"
-                            android:textSize="13sp" />
-
-                        <Button
-                            android:id="@+id/btnAddSwap"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:backgroundTint="@color/via_surface_alt"
-                            android:text="Registrar Cambio"
-                            android:textColor="@color/via_ink" />
+                            android:text="Control de reemplazos y turnos debidos"
+                            android:textColor="@color/via_text_muted"
+                            android:textSize="12sp" />
                     </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRegistrarCambio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:backgroundTint="#E2E8F0"
+                        android:text="+ Registrar"
+                        android:textColor="@color/via_primary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/containerCambios"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
             </LinearLayout>
-
-            <!-- TAB 4: MÁS (OCR, Días libres compartibles, PDF/PNG, Rotación) -->
-            <LinearLayout
-                android:id="@+id/tabMas"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <Button
-                    android:id="@+id/btnShareFreeDays"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:backgroundTint="@color/via_lime"
-                    android:text="¿Cuándo libramos? (Compartir solo días libres)"
-                    android:textColor="@color/via_ink" />
-
-                <Button
-                    android:id="@+id/btnScanRole"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:backgroundTint="@color/via_emerald"
-                    android:text="Escanear Rol / Horario (OCR)"
-                    android:textColor="@color/via_white" />
-
-                <Button
-                    android:id="@+id/btnExportImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:backgroundTint="@color/via_surface_alt"
-                    android:text="Exportar Imagen (PNG)"
-                    android:textColor="@color/via_ink" />
-
-                <Button
-                    android:id="@+id/btnExportPdf"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:backgroundTint="@color/via_surface_alt"
-                    android:text="Exportar PDF (A4)"
-                    android:textColor="@color/via_ink" />
-
-                <Button
-                    android:id="@+id/btnScheduleAlarm"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:backgroundTint="@color/via_amber"
-                    android:text="Programar Alarma de Turno (Prueba 10 s / 1 h)"
-                    android:textColor="@color/via_ink" />
-
-                <Button
-                    android:id="@+id/btnRotation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/via_surface_alt"
-                    android:text="Aplicar Rotación Rápida (M → T → G12 → L)"
-                    android:textColor="@color/via_ink" />
-            </LinearLayout>
-        </FrameLayout>
+        </LinearLayout>
     </ScrollView>
 
-    <!-- Navegación inferior de 4 pestañas -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/via_border" />
-
+    <!-- Barra de navegación inferior (4 pestañas) -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/via_white"
-        android:orientation="horizontal"
-        android:paddingVertical="6dp"
-        android:paddingHorizontal="6dp">
+        android:layout_height="62dp"
+        android:background="@color/via_surface"
+        android:elevation="8dp"
+        android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/navRitmo"
+        <TextView
+            android:id="@+id/tabRitmo"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:backgroundTint="@color/via_surface_alt"
+            android:background="#E8F5EC"
+            android:gravity="center"
             android:text="Ritmo"
-            android:textColor="@color/via_emerald"
-            android:textSize="11sp" />
+            android:textColor="@color/via_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/navGuardia"
+        <TextView
+            android:id="@+id/tabGuardia"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:backgroundTint="@color/via_white"
-            android:text="Guardia"
-            android:textColor="@color/via_muted"
-            android:textSize="11sp" />
+            android:gravity="center"
+            android:text="En Guardia"
+            android:textColor="@color/via_text_muted"
+            android:textSize="13sp" />
 
-        <Button
-            android:id="@+id/navSedes"
+        <TextView
+            android:id="@+id/tabSedes"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:backgroundTint="@color/via_white"
+            android:gravity="center"
             android:text="Sedes"
-            android:textColor="@color/via_muted"
-            android:textSize="11sp" />
+            android:textColor="@color/via_text_muted"
+            android:textSize="13sp" />
 
-        <Button
-            android:id="@+id/navMas"
+        <TextView
+            android:id="@+id/tabMas"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:backgroundTint="@color/via_white"
+            android:gravity="center"
             android:text="Más"
-            android:textColor="@color/via_muted"
-            android:textSize="11sp" />
+            android:textColor="@color/via_text_muted"
+            android:textSize="13sp" />
     </LinearLayout>
 </LinearLayout>
