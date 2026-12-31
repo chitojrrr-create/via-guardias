@@ -1,0 +1,19 @@
+=========================================================
+  VÍA v2.9 FINAL - PROYECTO ANDROID COMPLETO PARA GITHUB
+=========================================================
+
+Qué incluye esta versión final v2.9:
+1. Splash minimalista blanco puro (#FFFFFF) con tu logo oficial.
+2. Ventana interactiva al tocar cualquier fecha del calendario:
+   - Elige Sede, tipo de turno (M, T, N, G12, G24, L) o escribe
+     un horario personalizado (ej. 08:00 - 14:00).
+   - Permite borrar todo el día en un toque.
+3. Sin falsas alertas de "Cruce":
+   - Ahora puedes combinar Mañana (M) en un lugar y Noche (N) en otro
+     sin que aparezca alerta roja de cruce.
+4. Guardado permanente (ViaStorage.kt con SharedPreferences + JSON)
+   y recálculo automático de horas, turnos, guardias y Balance del mes.
+5. Controles completos de En Guardia (Iniciar/Pausar, Reiniciar ↺, Borrar ✕),
+   Sedes (+ Nueva sede, Reiniciar ↺, Borrar ✕) y Escanear rol en Más.
+6. Carpeta drawable/ limpia de .png falsos para proteger tus logos .webp.
+7. Flujo .github/workflows/build-apk.yml listo en ubuntu-24.04.

@@ -31,7 +31,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="v2.4"
+            android:text="v2.9"
             android:textColor="@color/via_primary"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -129,6 +129,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:id="@+id/tvEnergiaPct"
                                 android:text="77%"
                                 android:textColor="@color/via_primary"
                                 android:textSize="12sp"
@@ -141,6 +142,7 @@
                             android:layout_height="8dp"
                             android:layout_marginTop="4dp"
                             android:max="100"
+                            android:id="@+id/pbEnergia"
                             android:progress="77"
                             android:progressTint="@color/via_primary" />
 
@@ -155,8 +157,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
-                                android:text="120 h
-Horas"
+                                android:id="@+id/tvTotalHoras"
+                                android:text="120 h\nHoras"
                                 android:textColor="@color/via_primary"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -166,8 +168,8 @@ Horas"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
-                                android:text="13
-Turnos"
+                                android:id="@+id/tvTotalTurnos"
+                                android:text="13\nTurnos"
                                 android:textColor="@color/via_text"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -177,8 +179,8 @@ Turnos"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
-                                android:text="5
-Guardias"
+                                android:id="@+id/tvTotalGuardias"
+                                android:text="5\nGuardias"
                                 android:textColor="#F97316"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -255,6 +257,7 @@ Guardias"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
+                            android:id="@+id/tvDiasTurno"
                             android:text="Días con turno: 11 días"
                             android:textColor="@color/via_text_muted"
                             android:textSize="12sp" />
@@ -265,6 +268,7 @@ Guardias"
                             android:layout_height="8dp"
                             android:layout_marginTop="3dp"
                             android:max="31"
+                            android:id="@+id/pbDiasTurno"
                             android:progress="11"
                             android:progressTint="@color/via_primary" />
 
@@ -272,6 +276,7 @@ Guardias"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
+                            android:id="@+id/tvDiasLibres"
                             android:text="Días libres reales: 20 días"
                             android:textColor="@color/via_primary"
                             android:textSize="12sp"
@@ -283,6 +288,7 @@ Guardias"
                             android:layout_height="8dp"
                             android:layout_marginTop="3dp"
                             android:max="31"
+                            android:id="@+id/pbDiasLibres"
                             android:progress="20"
                             android:progressTint="@color/via_accent" />
                     </LinearLayout>
@@ -732,6 +738,50 @@ Guardias"
                     android:textColor="@color/via_text_muted"
                     android:textSize="13sp" />
 
+                <!-- Escanear horario (Foto / Galería) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardBackgroundColor="@color/via_surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Escanear rol de guardias"
+                            android:textColor="@color/via_text"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Toma una foto o sube una imagen de tu horario para cargarlo"
+                            android:textColor="@color/via_text_muted"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEscanearHorario"
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_marginTop="10dp"
+                            android:backgroundTint="@color/via_primary"
+                            android:text="Escanear horario (Foto / Galería)"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Alarmas inteligentes con Switch -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -931,6 +981,9 @@ Guardias"
             android:layout_weight="1"
             android:background="#E8F5EC"
             android:gravity="center"
+            android:drawablePadding="2dp"
+            app:drawableTopCompat="@drawable/ic_nav_ritmo"
+            app:drawableTint="@color/via_primary"
             android:text="Ritmo"
             android:textColor="@color/via_primary"
             android:textSize="13sp"
@@ -942,6 +995,9 @@ Guardias"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
+            android:drawablePadding="2dp"
+            app:drawableTopCompat="@drawable/ic_nav_guardia"
+            app:drawableTint="@color/via_text_muted"
             android:text="En Guardia"
             android:textColor="@color/via_text_muted"
             android:textSize="13sp" />
@@ -952,6 +1008,9 @@ Guardias"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
+            android:drawablePadding="2dp"
+            app:drawableTopCompat="@drawable/ic_nav_sedes"
+            app:drawableTint="@color/via_text_muted"
             android:text="Sedes"
             android:textColor="@color/via_text_muted"
             android:textSize="13sp" />
@@ -962,6 +1021,9 @@ Guardias"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
+            android:drawablePadding="2dp"
+            app:drawableTopCompat="@drawable/ic_nav_mas"
+            app:drawableTint="@color/via_text_muted"
             android:text="Más"
             android:textColor="@color/via_text_muted"
             android:textSize="13sp" />

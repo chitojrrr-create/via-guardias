@@ -2,22 +2,22 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/via_icon_bg"
+    android:background="#FFFFFF"
     android:gravity="center"
     android:orientation="vertical"
     android:padding="32dp">
 
     <ImageView
-        android:layout_width="132dp"
-        android:layout_height="132dp"
+        android:layout_width="124dp"
+        android:layout_height="124dp"
         android:contentDescription="@string/app_name"
         android:scaleType="fitCenter"
         android:src="@drawable/via_splash_icon" />
 
     <ImageView
-        android:layout_width="200dp"
-        android:layout_height="64dp"
-        android:layout_marginTop="20dp"
+        android:layout_width="160dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="48dp"
         android:contentDescription="@string/app_name"
         android:scaleType="fitCenter"
         android:src="@drawable/via_logo_horizontal" />
@@ -27,7 +27,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:text="@string/app_slogan"
-        android:textColor="#A3E635"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:textColor="#475569"
+        android:textSize="15sp" />
 </LinearLayout>
