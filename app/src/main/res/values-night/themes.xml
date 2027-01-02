@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Via" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/via_lime</item>
+        <item name="colorSecondary">@color/via_emerald</item>
+        <item name="android:windowBackground">@color/via_bg</item>
+        <item name="android:statusBarColor">@color/via_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

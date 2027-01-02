@@ -1,0 +1,18 @@
+=========================================================
+  VÍA v1.0 - TU RITMO, EN ORDEN (PROYECTO ANDROID APK)
+=========================================================
+
+CÓMO COMPILAR TU .APK GRATIS EN GITHUB ACTIONS (~2 MIN)
+1. Crea un repositorio nuevo en https://github.com (ej. "via-turnero").
+2. Descomprime este archivo ZIP en tu computadora.
+3. Sube TODO el contenido suelto que está dentro (incluyendo .github, app, gradle, build.gradle.kts, settings.gradle.kts, gradle.properties).
+4. Ve a la pestaña "Actions" arriba en GitHub.
+5. Cuando el flujo "Compilar APK Via" termine en check verde, entra y descarga "Via-Turnero-APK" (app-debug.apk).
+6. Pasa el .apk a tu celular Android e instálalo.
+
+INCLUYE:
+- Interfaz blanca minimalista (#F4F7F4 / #FFFFFF) con acentos Esmeralda (#16803C) y Lima Suave (#B8F26C).
+- Modo oscuro sutil Verde Noche (#08130D / #0D2818) para guardias nocturnas.
+- Mi Turnero Personal (horas, guardias y días libres; sin sueldo por seguridad).
+- Cuaderno de Bolsillo (voz, camas 1-20, etiquetas rápidas, temporizador +15/+30/+60 min y botón Cerrar Guardia con relevo).
+- Modo Bolsillo (solo vibración fuerte sin sonido para no despertar a pacientes ni colegas).

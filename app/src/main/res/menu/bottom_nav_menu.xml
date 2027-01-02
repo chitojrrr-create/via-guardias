@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_turnero"
+        android:icon="@android:drawable/ic_menu_my_calendar"
+        android:title="Turnero" />
+    <item
+        android:id="@+id/nav_cuaderno"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="Cuaderno" />
+    <item
+        android:id="@+id/nav_ajustes"
+        android:icon="@android:drawable/ic_menu_preferences"
+        android:title="Ajustes" />
+</menu>

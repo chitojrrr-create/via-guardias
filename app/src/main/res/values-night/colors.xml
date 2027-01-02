@@ -1,0 +1,8 @@
+<resources>
+    <color name="via_bg">#08130D</color>
+    <color name="via_surface">#0D2818</color>
+    <color name="via_surface_alt">#133320</color>
+    <color name="via_text_primary">#F4F7F4</color>
+    <color name="via_text_secondary">#9FB8A8</color>
+    <color name="via_stroke">#1A3A27</color>
+</resources>

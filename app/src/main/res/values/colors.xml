@@ -1,12 +1,15 @@
 <resources>
-    <color name="via_primary">#16803C</color>
-    <color name="via_primary_dark">#0B4D24</color>
-    <color name="via_accent">#A3E635</color>
     <color name="via_bg">#F4F7F4</color>
     <color name="via_surface">#FFFFFF</color>
-    <color name="via_icon_bg">#08130D</color>
-    <color name="via_text">#0F172A</color>
-    <color name="via_text_muted">#64748B</color>
-    <color name="via_border">#E2E8F0</color>
-    <color name="via_warning">#F59E0B</color>
+    <color name="via_surface_alt">#EAF0EB</color>
+    <color name="via_text_primary">#08130D</color>
+    <color name="via_text_secondary">#4B6356</color>
+    <color name="via_stroke">#DCE6DE</color>
+
+    <color name="via_emerald">#16803C</color>
+    <color name="via_forest">#0D2818</color>
+    <color name="via_lime">#B8F26C</color>
+    <color name="via_amber">#F4A261</color>
+    <color name="via_coral">#E76F51</color>
+    <color name="via_night_bg">#08130D</color>
 </resources>
